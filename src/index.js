@@ -1,108 +1,128 @@
-const game = document.getElementById('game');
-const bucket = document.getElementById('bucket');
-const overlay = document.getElementById('overlay');
-const message = document.getElementById('message');
-const startBtn = document.getElementById('startBtn');
-const scoreEl = document.getElementById('score');
-const livesEl = document.getElementById('lives');
+var game = document.getElementById("game");
+var bucket = document.getElementById("bucket");
+var boba = document.getElementById("boba");
+var grenade = document.getElementById("grenade");
+var overlay = document.getElementById("overlay");
+var message = document.getElementById("message");
+var startBtn = document.getElementById("startBtn");
 
-let score, lives, bobas, bucketX, spawnTimer, lastTime;
-let running = false;
-const keys = {};
+var score;
+var lives;
+var bucketX;
+var bobaX, bobaY;
+var grenadeX, grenadeY;
+var timer;
+
+startBtn.onclick = startGame;
 
 function startGame() {
-    document.querySelectorAll('.boba').forEach(b => b.remove());
-    score = 0;
-    lives = 3;
-    bobas = [];
-    spawnTimer = 0;
-    scoreEl.textContent = score;
-    livesEl.textContent = lives;
-    moveBucket((game.clientWidth - bucket.offsetWidth) / 2);
-    overlay.classList.add('hidden');
-    running = true;
-    lastTime = performance.now();
-    requestAnimationFrame(loop);
+  score = 0;
+  lives = 3;
+  bucketX = 0;
+  bucket.style.left = bucketX + "px";
+  document.getElementById("score").innerHTML = score;
+  document.getElementById("lives").innerHTML = lives;
+
+  overlay.style.display = "none";
+  boba.style.display = "block";
+  grenade.style.display = "block";
+
+  newBoba();
+  newGrenade();
+
+  clearInterval(timer);
+  timer = setInterval(updateGame, 20);
+}
+
+function newBoba() {
+  bobaX = Math.floor(Math.random() * (game.clientWidth - 28));
+  bobaY = -30;
+}
+
+function newGrenade() {
+  grenadeX = Math.floor(Math.random() * (game.clientWidth - 28));
+  grenadeY = -250;
+}
+
+function updateGame() {
+  var speed = 3 + score * 0.2;
+  bobaY = bobaY + speed;
+  grenadeY = grenadeY + speed;
+
+  boba.style.left = bobaX + "px";
+  boba.style.top = bobaY + "px";
+  grenade.style.left = grenadeX + "px";
+  grenade.style.top = grenadeY + "px";
+
+  // Boba caught
+  if (isCaught(bobaX, bobaY)) {
+    score = score + 1;
+    newBoba();
+  }
+
+  // Boba missed
+  if (bobaY > game.clientHeight) {
+    lives = lives - 1;
+    newBoba();
+  }
+
+  // Grenade caught
+  if (isCaught(grenadeX, grenadeY)) {
+    lives = lives - 1;
+    newGrenade();
+  }
+
+  // Grenade avoided
+  if (grenadeY > game.clientHeight) {
+    newGrenade();
+  }
+
+  document.getElementById("score").innerHTML = score;
+  document.getElementById("lives").innerHTML = lives;
+
+  if (lives <= 0) {
+    endGame();
+  }
+}
+
+function isCaught(x, y) {
+  var top = bucket.offsetTop;
+
+  if (y + 28 >= top && y <= top + 20 && x + 28 >= bucketX && x <= bucketX + 80) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 function moveBucket(x) {
-    const max = game.clientWidth - bucket.offsetWidth;
-    bucketX = Math.max(0, Math.min(x, max));
-    bucket.style.transform = `translateX(${bucketX}px)`;
+  if (x < 0) {
+    x = 0;
+  }
+  if (x > game.clientWidth - 80) {
+    x = game.clientWidth - 80;
+  }
+  bucketX = x;
+  bucket.style.left = bucketX + "px";
 }
 
-function spawnBoba() {
-    const el = document.createElement('div');
-    el.className = 'boba absolute top-0 left-0 w-7 h-7 rounded-full bg-stone-800 shadow-inner';
-    game.insertBefore(el, overlay);
-    const x = Math.random() * (game.clientWidth - 28);
-    bobas.push({ el, x, y: -28 });
-}
+document.onkeydown = function(event) {
+  if (event.key == "ArrowLeft") {
+    moveBucket(bucketX - 25);
+  }
+  if (event.key == "ArrowRight") {
+    moveBucket(bucketX + 25);
+  }
+};
 
-function loop(now) {
-    if (!running) return;
-        const dt = Math.min((now - lastTime) / 1000, 0.05); // seconds
-        lastTime = now;
-
-    if (keys.ArrowLeft) moveBucket(bucketX - 350 * dt);
-    if (keys.ArrowRight) moveBucket(bucketX + 350 * dt);
-
-    spawnTimer -= dt;
-    if (spawnTimer <= 0) {
-        spawnBoba();
-        spawnTimer = Math.max(0.4, 1.1 - score * 0.02);
-    }
-
-    const speed = 150 + score * 6;       // gets faster
-    const bucketTop = bucket.offsetTop;
-
-    for (let i = bobas.length - 1; i >= 0; i--) {
-        const b = bobas[i];
-        const oldBottom = b.y + 28;
-        b.y += speed * dt;
-        b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
-
-        const crossedRim = oldBottom <= bucketTop && b.y + 28 >= bucketTop;
-        const center = b.x + 14;
-        const overBucket = center >= bucketX && center <= bucketX + bucket.offsetWidth;
-
-            if (crossedRim && overBucket) {
-                score++;
-                scoreEl.textContent = score;
-                b.el.remove();
-                bobas.splice(i, 1);
-            } else if (b.y > game.clientHeight) {
-                lives--;
-                livesEl.textContent = lives;
-                b.el.remove();
-                bobas.splice(i, 1);
-            if (lives === 0) {
-                endGame();
-                return;
-            }
-            }
-        }
-
-    requestAnimationFrame(loop);
-}
+game.onpointermove = function(event) {
+  var gameLeft = game.getBoundingClientRect().left;
+  moveBucket(event.clientX - gameLeft - 40);
+};
 
 function endGame() {
-    running = false;
-    message.textContent = `Game over! You caught ${score} boba.`;
-    startBtn.textContent = 'Play again';
-    overlay.classList.remove('hidden');
+  clearInterval(timer);
+  message.innerHTML = "Game Over! Score: " + score;
+  startBtn.innerHTML = "Play Again";
+  overlay.style.display = "flex";
 }
-
-startBtn.addEventListener('click', startGame);
-
-document.addEventListener('keydown', e => {
-    if (e.key.startsWith('Arrow')) e.preventDefault();
-        keys[e.key] = true;
-    });
-    document.addEventListener('keyup', e => keys[e.key] = false);
-
-    game.addEventListener('pointermove', e => {
-        if (!running) return;
-        const left = game.getBoundingClientRect().left + game.clientLeft;
-        moveBucket(e.clientX - left - bucket.offsetWidth / 2);
-})
