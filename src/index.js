@@ -13,6 +13,15 @@ var bobaX, bobaY;
 var grenadeX, grenadeY;
 var timer;
 
+var highScore = localStorage.getItem("highScore");
+
+if (highScore == null) {
+  highScore = 0;
+} else {
+  highScore = Number(highScore);
+}
+
+document.getElementById("highscore").innerHTML = highScore;
 startBtn.onclick = startGame;
 
 function startGame() {
@@ -58,6 +67,11 @@ function updateGame() {
   if (isCaught(bobaX, bobaY)) {
     score = score + 1;
     newBoba();
+    if (score > highScore) {
+      highScore = score;
+      localStorage.setItem("highScore", highScore);
+      document.getElementById("highscore").innerHTML = highScore;
+    }
   }
 
   // Boba missed
