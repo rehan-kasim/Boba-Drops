@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boba Drops</title>
+    <link rel="stylesheet" href="src/output.css">
+</head>
+<body class="bg-rose-100 flex flex-col items-center justify-center gap-4 p-4 font-sans">
+    <h1 class="text-4xl font-extrabold text-amber-900">Boba Drops</h1>
+    <div class="w-full max-w-sm flex justify-between text-lg font-bold text-amber-900">
+        <p>Score : <span id="score">0</span></p>
+        <p>Lives : <span id="lives">3</span></p>
+    </div>
+
+    <!--Gaming area-->
+    <div id="game" class="relative w-full max-w-sm h-[70vh] overflow-hidden rounded-3xl border-4 border-amber-900 bg-amber-50 touch-none select-none">
+        <!--BUcket-->
+        <div id="bucket" class="absolute bottom-3 w-20 h-16 left-0 ">
+            <div class="h-2 w-full rounded-full bg-sky-700"></div>
+            <div class="h-14 mx-1 rounded-b-2xl bg-sky-800"></div>
+        </div>
+
+        <!--Over Lay Screen-->
+        <div id="overlay" class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/50 text-white text-center p-4">
+            <p id="message" class="text-xl font-bold">Catch the boba!<br>Use ← → keys, mouse or finger</p>
+            <button id="startBtn" class="rounded-full bg-pink-500 px-8 py-3 font-bold hover:bg-pink-600">Start</button>
+        </div>
+    </div>
+    <script src="src/index.js"></script>
+</body>
+</html>

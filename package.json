@@ -1,0 +1,16 @@
+{
+  "name": "boba-dropss",
+  "version": "1.0.0",
+  "description": "A simple Website for boba drops hacklcub",
+  "license": "ISC",
+  "author": "broke-dev",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run dev"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
