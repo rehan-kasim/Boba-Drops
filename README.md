@@ -2,8 +2,11 @@
 A game where you catch Boba.
 ## About
 A simple Game WHere you Catch Falling Boba Not bombs!! get the most amount of high score.
+### Features
+* The Drop Speed increases time to time.
+* Nothing more unique things i cant come u with more cuz i made this in hackclub spaces so kinda hard to make
 ### Some cool photos
-![why r u reading the readme raw](https://cdn.hackclub.com/01a24096-be5f-735e-8513-3ae08734e242/0fa0adec-df72-43e8-994d-75a74104edcf.png)
+![why r u reading the readme raw](https://cdn.hackclub.com/01a254ca-60ea-791d-b74e-2b87dae09be2/Screenshot%202026-12-08%202.03.54%20PM.png)
 ## Made using
 * Javascript
 * Tailwind
@@ -13,11 +16,11 @@ A simple Game WHere you Catch Falling Boba Not bombs!! get the most amount of hi
 * And internet
 * Python for self hosting
 ### Excuting
-* Just open ```Add the link (due)```
+* Just open ```https://boba-drops-nine.vercel.app/```
 * Or to host this localy follow the instruction below
 ### Installing
 * Download the Zip or
-*  ```git clone add the link``` and ```cd ```
+*  ```git clone https://github.com/rehan-kasim/Boba-Drops.git``` and ```cd Boba-Drops```
 ### Executing program
 * Step 1 : ```python -m http.server 8080``` or ```Just Open The index.html File```
 * Step 2 : ```Then Open http://localhost:8000``` 
